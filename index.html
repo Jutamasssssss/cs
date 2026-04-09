@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UFUND LINE OA — Full Demo</title>
+<style>
+:root {
+  --line-green: #06C755;
+  --line-green-dark: #00a040;
+  --line-header: #00b900;
+  --chat-bg: #efebde;
+  --bot-bubble: #ffffff;
+  --user-bubble: #00b900;
+  --shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background: linear-gradient(135deg, #d4edda 0%, #c8e6c9 50%, #a5d6a7 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px 40px;
+  font-family: 'Helvetica Neue', Arial, 'Noto Sans Thai', sans-serif;
+}
+
+/* ─── TOP LABEL ─── */
+.top-label {
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(8px);
+  border-radius: 24px;
+  padding: 8px 22px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1a6b3c;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  letter-spacing: 0.2px;
+}
+
+/* ─── PHONE SHELL ─── */
+.phone-shell {
+  width: 375px;
+  background: #1a1a1a;
+  border-radius: 46px;
+  padding: 14px 10px 12px;
+  box-shadow: 0 25px 70px rgba(0,0,0,0.4), inset 0 0 0 1.5px #3a3a3a;
+  position: relative;
+}
+.phone-notch-bar {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+.notch {
+  width: 110px; height: 24px;
+  background: #000;
+  border-radius: 0 0 16px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.notch-dot { width: 8px; height: 8px; background: #1a1a1a; border-radius: 50%; }
+.notch-cam { width: 10px; height: 10px; background: #222; border-radius: 50%; border: 2px solid #333; }
+
+.phone-inner {
+  background: var(--chat-bg);
+  border-radius: 32px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 680px;
+}
+.phone-home-bar {
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 6px;
+}
+.home-bar { width: 110px; height: 4px; background: #444; border-radius: 3px; }
+
+/* ─── LINE HEADER ─── */
+.line-header {
+  background: var(--line-header);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+  position: relative;
+}
+.btn-back { color: white; font-size: 22px; line-height: 1; cursor: pointer; font-weight: 300; }
+.oa-avatar-wrap { position: relative; }
+.oa-avatar {
+  width: 36px; height: 36px;
+  background: white;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--line-green-dark);
+  flex-shrink: 0;
+}
+.oa-online {
+  position: absolute; bottom: 0; right: 0;
+  width: 9px; height: 9px;
+  background: #4caf50; border-radius: 50%;
+  border: 1.5px solid var(--line-header);
+}
+.oa-info { flex: 1; }
+.oa-name { color: white; font-size: 14.5px; font-weight: 700; letter-spacing: 0.1px; }
+.oa-sub { color: rgba(255,255,255,0.82); font-size: 10.5px; margin-top: 1px; }
+.header-right { display: flex; gap: 12px; }
+.header-icon { color: white; font-size: 17px; cursor: pointer; }
+
+/* ─── CHAT SCROLL ─── */
+.chat-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  scroll-behavior: smooth;
+}
+.chat-scroll::-webkit-scrollbar { width: 3px; }
+.chat-scroll::-webkit-scrollbar-thumb { background: #c5bfa9; border-radius: 3px; }
+
+/* ─── DATE CHIP ─── */
+.date-chip {
+  text-align: center;
+  font-size: 10.5px;
+  color: #9e8e7e;
+  background: rgba(255,255,255,0.65);
+  padding: 3px 14px;
+  border-radius: 10px;
+  align-self: center;
+  margin: 2px 0;
+}
+
+/* ─── MESSAGE ROWS ─── */
+.msg-row { display: flex; align-items: flex-end; gap: 5px; }
+.msg-row.user { flex-direction: row-reverse; }
+.msg-row.center { justify-content: center; }
+
+.bot-av {
+  width: 30px; height: 30px;
+  background: white;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--line-green-dark);
+  flex-shrink: 0;
+  align-self: flex-start;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+}
+.bot-name-tag {
+  font-size: 10px;
+  color: #888;
+  margin-bottom: 2px;
+  padding-left: 35px;
+}
+
+.msg-time { font-size: 10px; color: #b0a090; align-self: flex-end; margin-bottom: 1px; flex-shrink: 0; }
+
+/* Bubbles */
+.bubble {
+  max-width: 248px;
+  padding: 9px 12px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #2a2a2a;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  word-break: break-word;
+}
+.bubble.bot { background: white; border-radius: 2px 14px 14px 14px; }
+.bubble.user { background: var(--user-bubble); color: white; border-radius: 14px 14px 2px 14px; }
+
+/* ─── GREETING CARD ─── */
+.greeting-card {
+  max-width: 255px;
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.gc-header {
+  background: linear-gradient(135deg, #005c26, #00a040);
+  padding: 14px 14px 10px;
+  color: white;
+}
+.gc-logo { font-size: 22px; font-weight: 900; letter-spacing: -0.5px; }
+.gc-tagline { font-size: 11px; opacity: 0.88; margin-top: 2px; }
+.gc-body { padding: 11px 13px; }
+.gc-line {
+  display: flex; align-items: flex-start;
+  gap: 7px; font-size: 12px; color: #444;
+  line-height: 1.5; margin-bottom: 5px;
+}
+.gc-line .ico { flex-shrink: 0; font-size: 13px; }
+.gc-link { color: #1a73e8; text-decoration: none; font-size: 11.5px; }
+
+/* ─── FLEX CARDS ─── */
+.flex-wrap { max-width: 255px; }
+.flex-row {
+  display: flex; gap: 7px;
+  margin-bottom: 7px;
+}
+.fc {
+  flex: 1;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform .14s, box-shadow .14s;
+  border: 2px solid transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+.fc:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.18); }
+.fc:active { transform: scale(0.96); }
+.fc-img {
+  height: 60px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+}
+.fc-img.g { background: linear-gradient(135deg, #00732a, #43a047); }
+.fc-img.b { background: linear-gradient(135deg, #0d47a1, #1e88e5); }
+.fc-img.p { background: linear-gradient(135deg, #4a0072, #8e24aa); }
+.fc-label { padding: 6px 4px 8px; text-align: center; font-size: 11.5px; font-weight: 700; color: #333; line-height: 1.3; }
+.fc-btn-row { display: flex; justify-content: center; }
+.fc-solo-btn {
+  background: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 20px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #444;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  -webkit-tap-highlight-color: transparent;
+  width: 100%;
+  transition: background .12s;
+}
+.fc-solo-btn:hover { background: #f5f5f5; }
+
+/* ─── SUBMENU CARD ─── */
+.submenu-card {
+  max-width: 252px;
+  background: white;
+  border-radius: 2px 14px 14px 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.sm-head {
+  padding: 10px 13px;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex; align-items: center; gap: 7px;
+}
+.sm-head.g { background: linear-gradient(135deg, #00732a, #43a047); }
+.sm-head.b { background: linear-gradient(135deg, #0d47a1, #1e88e5); }
+.sm-head.p { background: linear-gradient(135deg, #4a0072, #8e24aa); }
+.sm-item {
+  padding: 10px 13px;
+  font-size: 12.5px;
+  color: #333;
+  border-bottom: 1px solid #f2f2f2;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+  transition: background .1s;
+  -webkit-tap-highlight-color: transparent;
+}
+.sm-item:last-child { border-bottom: none; }
+.sm-item:hover { background: #f7f7f7; }
+.sm-item:active { background: #efefef; }
+.sm-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.dg { background: #43a047; } .db { background: #1e88e5; } .dp { background: #8e24aa; }
+
+/* ─── AUTO MESSAGE CARD ─── */
+.auto-card {
+  max-width: 255px;
+  background: white;
+  border-radius: 2px 14px 14px 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.ac-head {
+  padding: 10px 13px;
+  display: flex; align-items: center; gap: 8px;
+  color: white;
+  font-size: 13px; font-weight: 700;
+}
+.ac-head.orange { background: linear-gradient(135deg, #e65100, #fb8c00); }
+.ac-head.green { background: linear-gradient(135deg, #00732a, #43a047); }
+.ac-head.blue { background: linear-gradient(135deg, #0d47a1, #1e88e5); }
+.ac-head.purple { background: linear-gradient(135deg, #4a0072, #8e24aa); }
+.ac-body { padding: 10px 13px; font-size: 12.5px; color: #444; line-height: 1.65; }
+.ac-divider { height: 1px; background: #f0f0f0; margin: 0 13px; }
+.ac-q { padding: 8px 13px 4px; font-size: 12px; color: #666; text-align: center; }
+.ac-btns { padding: 6px 10px 10px; display: flex; flex-direction: column; gap: 7px; }
+.ac-btn {
+  width: 100%; padding: 10px; border-radius: 9px;
+  border: none; cursor: pointer;
+  font-size: 13px; font-weight: 600;
+  transition: opacity .14s, transform .1s;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.ac-btn:active { transform: scale(0.97); }
+.ac-btn.yes { background: var(--line-green); color: white; }
+.ac-btn.no  { background: white; color: #555; border: 1.5px solid #ddd; }
+
+/* ─── RATING CARD ─── */
+.rating-card {
+  max-width: 255px;
+  background: white;
+  border-radius: 2px 14px 14px 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.rc-head {
+  padding: 10px 13px;
+  background: linear-gradient(135deg, #00732a, #43a047);
+  display: flex; align-items: center; gap: 8px;
+  color: white; font-size: 13px; font-weight: 700;
+}
+.rc-sub { padding: 8px 13px 4px; font-size: 12px; color: #555; text-align: center; line-height: 1.5; }
+.rc-call { padding: 2px 13px 4px; font-size: 11.5px; color: #888; text-align: center; }
+.rc-stars { padding: 4px 10px 10px; display: flex; flex-direction: column; gap: 5px; }
+.rc-star {
+  width: 100%; padding: 8px 12px;
+  background: white;
+  border: 1.5px solid #e8e8e8;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 7px;
+  transition: background .12s, border-color .12s;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.rc-star:hover { background: #f1fdf4; border-color: var(--line-green); }
+.rc-star.picked { background: #e8f5e9; border-color: #00a040; }
+.rc-star .star-num { font-weight: 700; color: #333; min-width: 30px; }
+
+/* ─── THANK YOU CARD ─── */
+.ty-card {
+  max-width: 255px;
+  background: #e8f5e9;
+  border-radius: 2px 14px 14px 14px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow);
+  border-left: 4px solid var(--line-green);
+}
+.ty-card .ty-title { font-size: 13.5px; font-weight: 700; color: #1b5e20; margin-bottom: 5px; }
+.ty-card .ty-body { font-size: 12px; color: #2e7d32; line-height: 1.55; }
+
+/* ─── STATUS PILL ─── */
+.status-pill {
+  background: rgba(255,255,255,0.9);
+  border-radius: 20px;
+  padding: 6px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: #444;
+  box-shadow: var(--shadow);
+  align-self: center;
+  margin: 2px 0;
+}
+.sp-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.sp-orange { background: #ff9800; }
+.sp-blue   { background: #1e88e5; }
+.sp-green  { background: #43a047; }
+
+/* ─── FORM CARD ─── */
+.form-card {
+  max-width: 255px;
+  background: white;
+  border-radius: 2px 14px 14px 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.fm-head {
+  padding: 10px 13px;
+  background: linear-gradient(135deg, #b71c1c, #e53935);
+  display: flex; align-items: center; gap: 8px;
+  color: white; font-size: 13px; font-weight: 700;
+}
+.fm-body { padding: 9px 13px; font-size: 12.5px; color: #444; line-height: 1.6; }
+.fm-btn {
+  margin: 2px 10px 10px;
+  width: calc(100% - 20px);
+  padding: 10px;
+  background: var(--line-green);
+  color: white;
+  border: none; border-radius: 9px;
+  font-size: 13px; font-weight: 700;
+  cursor: pointer;
+  transition: opacity .14s;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+  display: block;
+}
+.fm-btn:hover { opacity: 0.88; }
+
+/* ─── CONFIRM CARD ─── */
+.conf-card {
+  max-width: 255px;
+  background: white;
+  border-radius: 2px 14px 14px 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.cf-head {
+  background: #e8f5e9;
+  padding: 8px 13px;
+  display: flex; align-items: center; gap: 7px;
+  border-bottom: 1px solid #c8e6c9;
+  font-size: 13px; font-weight: 700; color: #1b5e20;
+}
+.cf-body { padding: 10px 13px; font-size: 12px; color: #444; line-height: 2; }
+.cf-field { color: #999; font-size: 11px; }
+.cf-note { font-size: 11.5px; color: #c62828; margin-top: 4px; }
+
+/* ─── STAFF BUBBLE ─── */
+.staff-av {
+  width: 30px; height: 30px;
+  background: #1565c0;
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; color: white;
+  flex-shrink: 0; align-self: flex-start;
+  box-shadow: var(--shadow);
+}
+.bubble.staff { background: white; border-radius: 2px 14px 14px 14px; }
+.staff-name { font-size: 10px; color: #888; margin-bottom: 2px; padding-left: 35px; }
+
+/* ─── TYPING INDICATOR ─── */
+.typing-row { display: flex; align-items: flex-end; gap: 5px; }
+.typing-dots {
+  background: white;
+  border-radius: 2px 14px 14px 14px;
+  padding: 10px 14px;
+  display: flex; align-items: center; gap: 4px;
+  box-shadow: var(--shadow);
+}
+.typing-dots span {
+  width: 6px; height: 6px;
+  background: #bbb; border-radius: 50%;
+  display: inline-block;
+  animation: bounce 1.2s infinite;
+}
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes bounce {
+  0%,60%,100% { transform: translateY(0); }
+  30% { transform: translateY(-5px); }
+}
+
+/* ─── INPUT BAR ─── */
+.input-bar {
+  background: #f2efea;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-top: 1px solid #ddd8ce;
+  flex-shrink: 0;
+}
+.ib-icon { font-size: 22px; color: #aaa; cursor: pointer; flex-shrink: 0; }
+.ib-field {
+  flex: 1;
+  background: white;
+  border: 1px solid #e0dbd4;
+  border-radius: 20px;
+  padding: 7px 14px;
+  font-size: 13px;
+  color: #bbb;
+  outline: none;
+  cursor: text;
+}
+.ib-send {
+  width: 34px; height: 34px;
+  background: var(--line-green);
+  border: none; border-radius: 50%;
+  color: white; font-size: 14px;
+  cursor: pointer; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .12s;
+}
+.ib-send:hover { background: var(--line-green-dark); }
+
+/* ─── BOTTOM NAV ─── */
+.bottom-nav {
+  background: white;
+  display: flex;
+  border-top: 1px solid #eee;
+  flex-shrink: 0;
+}
+.bn-tab {
+  flex: 1; padding: 6px 0 5px;
+  display: flex; flex-direction: column;
+  align-items: center; gap: 2px;
+  font-size: 10px; color: #aaa;
+  cursor: pointer;
+}
+.bn-tab.active { color: var(--line-green); }
+.bn-tab .bn-ico { font-size: 19px; }
+
+/* ─── FADE IN ─── */
+.fade-in { animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity:0; transform: translateY(6px); } to { opacity:1; transform: translateY(0); } }
+
+/* ─── HIDDEN ─── */
+.hidden { display: none !important; }
+
+/* ─── FLOW GUIDE ─── */
+.flow-guide {
+  width: 375px;
+  background: rgba(255,255,255,0.92);
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  margin-top: 18px;
+}
+.fg-title { font-size: 12px; font-weight: 700; color: #1a6b3c; margin-bottom: 10px; text-align: center; }
+.fg-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+.fg-step {
+  background: #f1f8e9;
+  border: 1.5px solid #a5d6a7;
+  border-radius: 14px;
+  padding: 5px 12px;
+  font-size: 11px;
+  color: #2e7d32;
+  font-weight: 600;
+  cursor: default;
+}
+.fg-step.current { background: #00b900; color: white; border-color: #00b900; }
+.fg-step.done { background: #e8f5e9; color: #81c784; border-color: #c8e6c9; }
+
+/* ─── RESET BTN ─── */
+.reset-btn {
+  margin-top: 14px;
+  background: white;
+  border: 2px solid #00b900;
+  color: #00b900;
+  border-radius: 20px;
+  padding: 8px 24px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .15s;
+  font-family: inherit;
+}
+.reset-btn:hover { background: #00b900; color: white; }
+
+/* ─── PATH CHOICE ─── */
+.path-choice {
+  background: rgba(255,255,255,0.95);
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  margin-top: 14px;
+  width: 375px;
+}
+.pc-title { font-size: 12px; font-weight: 700; color: #555; text-align: center; margin-bottom: 10px; }
+.pc-btns { display: flex; gap: 8px; }
+.pc-btn {
+  flex: 1; padding: 10px 8px;
+  border-radius: 12px;
+  border: 2px solid;
+  font-size: 12px; font-weight: 700;
+  cursor: pointer;
+  transition: all .15s;
+  font-family: inherit;
+  text-align: center;
+  line-height: 1.4;
+}
+.pc-btn.a { border-color: #00b900; color: #00b900; background: white; }
+.pc-btn.a:hover { background: #00b900; color: white; }
+.pc-btn.b { border-color: #e53935; color: #e53935; background: white; }
+.pc-btn.b:hover { background: #e53935; color: white; }
+</style>
+</head>
+<body>
+
+<div class="top-label">📱 UFUND LINE OA — Full Customer Journey Demo</div>
+
+<!-- ─── PHONE ─── -->
+<div class="phone-shell">
+  <div class="phone-notch-bar">
+    <div class="notch">
+      <div class="notch-dot"></div>
+      <div class="notch-cam"></div>
+      <div class="notch-dot"></div>
+    </div>
+  </div>
+  <div class="phone-inner">
+    <!-- Header -->
+    <div class="line-header">
+      <span class="btn-back">‹</span>
+      <div class="oa-avatar-wrap">
+        <div class="oa-avatar">U</div>
+        <div class="oa-online"></div>
+      </div>
+      <div class="oa-info">
+        <div class="oa-name">UFUND ผ่อนไม่จ้อบัตร</div>
+        <div class="oa-sub">Official Account · ออนไลน์</div>
+      </div>
+      <div class="header-right">
+        <span class="header-icon">🔍</span>
+        <span class="header-icon">⋯</span>
+      </div>
+    </div>
+
+    <!-- Chat -->
+    <div class="chat-scroll" id="chatScroll"></div>
+
+    <!-- Input bar -->
+    <div class="input-bar">
+      <span class="ib-icon">＋</span>
+      <div class="ib-field" id="inputHint">พิมพ์ข้อความ...</div>
+      <span class="ib-icon">☺</span>
+      <button class="ib-send">&#9658;</button>
+    </div>
+
+    <!-- Bottom Nav -->
+    <div class="bottom-nav">
+      <div class="bn-tab active"><span class="bn-ico">💬</span>Chat</div>
+      <div class="bn-tab"><span class="bn-ico">🏠</span>Home</div>
+      <div class="bn-tab"><span class="bn-ico">🎁</span>Coupon</div>
+      <div class="bn-tab"><span class="bn-ico">👤</span>Profile</div>
+    </div>
+  </div>
+  <div class="phone-home-bar"><div class="home-bar"></div></div>
+</div>
+
+<!-- Flow Guide -->
+<div class="flow-guide">
+  <div class="fg-title">🗺️ Flow Progress</div>
+  <div class="fg-steps" id="flowSteps"></div>
+</div>
+
+<!-- Path choice panel (shown at branch points) -->
+<div class="path-choice hidden" id="pathChoice">
+  <div class="pc-title" id="pathChoiceTitle">เลือก Scenario ที่ต้องการดูต่อ</div>
+  <div class="pc-btns" id="pathChoiceBtns"></div>
+</div>
+
+<button class="reset-btn" onclick="resetDemo()">🔄 เริ่มใหม่ตั้งแต่ต้น</button>
+
+<script>
+// ─── STATE ───────────────────────────────────────────
+const chat = document.getElementById('chatScroll');
+const pathChoice = document.getElementById('pathChoice');
+let currentStep = 0;
+let messageQueue = [];
+let isAnimating = false;
+
+const FLOW_STEPS = [
+  'Greeting', 'เลือกเมนู', 'Sub-menu',
+  'Auto Message', 'แก้ได้?',
+  'Path A: Rating', 'จบ (A)',
+  'Path B: ส่งต่อ', 'Staff Chat', 'Rating', 'จบ (B)'
+];
+let doneSteps = [];
+let currentFlowStep = '';
+
+// ─── UTILS ───────────────────────────────────────────
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+function scrollBot() {
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function updateFlow(step) {
+  currentFlowStep = step;
+  const container = document.getElementById('flowSteps');
+  container.innerHTML = FLOW_STEPS.map(s => {
+    let cls = 'fg-step';
+    if (s === step) cls += ' current';
+    else if (doneSteps.includes(s)) cls += ' done';
+    return `<div class="${cls}">${s}</div>`;
+  }).join('');
+}
+
+function markDone(step) {
+  if (!doneSteps.includes(step)) doneSteps.push(step);
+}
+
+// ─── RENDER HELPERS ──────────────────────────────────
+function addDateChip(text) {
+  const el = document.createElement('div');
+  el.className = 'date-chip fade-in';
+  el.textContent = text;
+  chat.appendChild(el);
+  scrollBot();
+}
+
+function addBotName(name) {
+  const el = document.createElement('div');
+  el.className = 'bot-name-tag fade-in';
+  el.textContent = name || 'UFUND Bot';
+  chat.appendChild(el);
+}
+
+function addStaffName() {
+  const el = document.createElement('div');
+  el.className = 'staff-name fade-in';
+  el.textContent = 'เจ้าหน้าที่';
+  chat.appendChild(el);
+}
+
+function addTyping(isStaff) {
+  const row = document.createElement('div');
+  row.className = 'typing-row fade-in';
+  row.id = 'typingIndicator';
+  const av = document.createElement('div');
+  av.className = isStaff ? 'staff-av' : 'bot-av';
+  av.textContent = isStaff ? '👤' : 'U';
+  const dots = document.createElement('div');
+  dots.className = 'typing-dots';
+  dots.innerHTML = '<span></span><span></span><span></span>';
+  row.appendChild(av);
+  row.appendChild(dots);
+  chat.appendChild(row);
+  scrollBot();
+}
+
+function removeTyping() {
+  const t = document.getElementById('typingIndicator');
+  if (t) t.remove();
+}
+
+async function botSay(htmlContent, delay=900, isStaff=false, showName=true) {
+  if (showName) {
+    isStaff ? addStaffName() : addBotName();
+  }
+  addTyping(isStaff);
+  await sleep(delay);
+  removeTyping();
+
+  const row = document.createElement('div');
+  row.className = 'msg-row fade-in';
+
+  const av = document.createElement('div');
+  av.className = isStaff ? 'staff-av' : 'bot-av';
+  av.textContent = isStaff ? '👤' : 'U';
+
+  const timeEl = document.createElement('div');
+  timeEl.className = 'msg-time';
+  timeEl.textContent = getTime();
+
+  const contentWrap = document.createElement('div');
+  contentWrap.innerHTML = htmlContent;
+
+  row.appendChild(av);
+  row.appendChild(contentWrap);
+  row.appendChild(timeEl);
+  chat.appendChild(row);
+  scrollBot();
+  return row;
+}
+
+async function userSay(text, delay=400) {
+  await sleep(delay);
+  const row = document.createElement('div');
+  row.className = 'msg-row user fade-in';
+  const timeEl = document.createElement('div');
+  timeEl.className = 'msg-time';
+  timeEl.textContent = getTime();
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble user';
+  bubble.innerHTML = text;
+  row.appendChild(timeEl);
+  row.appendChild(bubble);
+  chat.appendChild(row);
+  scrollBot();
+  return row;
+}
+
+function addStatusPill(dotClass, text) {
+  const pill = document.createElement('div');
+  pill.className = 'status-pill fade-in';
+  pill.innerHTML = `<div class="sp-dot ${dotClass}"></div><span>${text}</span>`;
+  chat.appendChild(pill);
+  scrollBot();
+}
+
+function getTime() {
+  const now = new Date();
+  return `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`;
+}
+
+function disableAllButtons() {
+  chat.querySelectorAll('button').forEach(b => {
+    b.disabled = true;
+    b.style.opacity = '0.5';
+    b.style.cursor = 'default';
+  });
+}
+
+// ─── SHOW / HIDE PATH CHOICE ─────────────────────────
+function showPathChoice(title, options) {
+  pathChoice.classList.remove('hidden');
+  document.getElementById('pathChoiceTitle').textContent = title;
+  const btns = document.getElementById('pathChoiceBtns');
+  btns.innerHTML = '';
+  options.forEach(opt => {
+    const b = document.createElement('button');
+    b.className = `pc-btn ${opt.cls}`;
+    b.innerHTML = opt.label;
+    b.onclick = () => {
+      pathChoice.classList.add('hidden');
+      opt.action();
+    };
+    btns.appendChild(b);
+  });
+  window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+}
+
+function hidePathChoice() {
+  pathChoice.classList.add('hidden');
+}
+
+// ─── RESET ───────────────────────────────────────────
+function resetDemo() {
+  chat.innerHTML = '';
+  hidePathChoice();
+  doneSteps = [];
+  updateFlow('Greeting');
+  startGreeting();
+}
+
+// ════════════════════════════════════════════════════
+// STEP 1: GREETING
+// ════════════════════════════════════════════════════
+async function startGreeting() {
+  updateFlow('Greeting');
+  addDateChip('วันนี้  ·  9 เมษายน 2026');
+
+  await botSay(`<div class="greeting-card">
+    <div class="gc-header">
+      <div class="gc-logo">UFUND</div>
+      <div class="gc-tagline">ผ่อนไม่จ้อบัตร — ยินดีต้อนรับ 😊</div>
+    </div>
+    <div class="gc-body">
+      <div class="gc-line"><span class="ico">🟢</span><span>UFUND บริการผ่อนชำระสินค้าโดยไม่ต้องมีบัตรเครดิต</span></div>
+      <div class="gc-line"><span class="ico">🛒</span><span>สมัคร Ufund เลือกตามประเภทลูกค้าได้เลย</span></div>
+      <div class="gc-line"><span class="ico">👤</span><span>บุคคลทั่วไป — สมัครที่ร้านได้เลย<br>นักศึกษา — สมัคร Online ได้</span></div>
+      <div class="gc-line"><span class="ico">📍</span><span>เช็คสาขา: <a class="gc-link" href="#">ufundth.com/branch-location</a></span></div>
+      <div class="gc-line"><span class="ico">📚</span><span>นักศึกษา สมัครออนไลน์: <a class="gc-link" href="#">bit.ly/4aZ8FCL</a></span></div>
+      <div class="gc-line"><span class="ico">🗺️</span><span>ค้นหาร้านสมัคร Ustore by Com7, Banana, Studio7</span></div>
+    </div>
+  </div>`, 1000);
+
+  await sleep(600);
+  await showMainMenu();
+}
+
+// ════════════════════════════════════════════════════
+// STEP 2: MAIN MENU (Flex Cards)
+// ════════════════════════════════════════════════════
+async function showMainMenu() {
+  markDone('Greeting');
+  updateFlow('เลือกเมนู');
+
+  await botSay(`<div class="flex-wrap">
+    <div class="flex-row">
+      <div class="fc" onclick="selectMenu('loan')">
+        <div class="fc-img g">📝</div>
+        <div class="fc-label">สมัคร<br>สินเชื่อ</div>
+      </div>
+      <div class="fc" onclick="selectMenu('payment')">
+        <div class="fc-img b">💳</div>
+        <div class="fc-label">การ<br>ชำระเงิน</div>
+      </div>
+      <div class="fc" onclick="selectMenu('other')">
+        <div class="fc-img p">❓</div>
+        <div class="fc-label">สอบถาม<br>อื่นๆ</div>
+      </div>
+    </div>
+    <div class="fc-btn-row">
+      <button class="fc-solo-btn" onclick="selectMenu('other')">สอบถามอื่นๆ</button>
+    </div>
+  </div>`, 800, false, false);
+}
+
+// ════════════════════════════════════════════════════
+// MENU SELECTION
+// ════════════════════════════════════════════════════
+async function selectMenu(type) {
+  disableAllButtons();
+  markDone('เลือกเมนู');
+  updateFlow('Sub-menu');
+
+  const labels = { loan: 'สมัครสินเชื่อ 📝', payment: 'การชำระเงิน 💳', other: 'สอบถามอื่นๆ ❓' };
+  await userSay(labels[type] || type, 200);
+
+  if (type === 'loan') await showLoanMenu();
+  else if (type === 'payment') await showPaymentMenu();
+  else await showOtherMenu();
+}
+
+// ─── SUB-MENU: LOAN ───────────────────────────────
+async function showLoanMenu() {
+  await botSay(`<div class="submenu-card">
+    <div class="sm-head g">📝 สมัครสินเชื่อ — เลือกประเภทลูกค้า</div>
+    <div class="sm-item" onclick="selectSub('loan','general')"><div class="sm-dot dg"></div>บุคคลทั่วไป</div>
+    <div class="sm-item" onclick="selectSub('loan','student')"><div class="sm-dot dg"></div>นักศึกษา</div>
+    <div class="sm-item" onclick="selectSub('loan','calc')"><div class="sm-dot dg"></div>คำนวณยอดผ่อนชำระ</div>
+    <div class="sm-item" onclick="selectSub('loan','staff')"><div class="sm-dot dg"></div>ติดต่อเจ้าหน้าที่</div>
+  </div>`, 900);
+}
+
+// ─── SUB-MENU: PAYMENT ───────────────────────────
+async function showPaymentMenu() {
+  await botSay(`<div class="submenu-card">
+    <div class="sm-head b">💳 การชำระเงิน — เลือกหัวข้อ</div>
+    <div class="sm-item" onclick="selectSub('payment','how')"><div class="sm-dot db"></div>วิธีการชำระเงิน</div>
+    <div class="sm-item" onclick="selectSub('payment','general')"><div class="sm-dot db"></div>บุคคลทั่วไป</div>
+    <div class="sm-item" onclick="selectSub('payment','student')"><div class="sm-dot db"></div>นักศึกษา</div>
+    <div class="sm-item" onclick="selectSub('payment','overdue')"><div class="sm-dot db"></div>สอบถามการรับ / ค้างชำระ</div>
+  </div>`, 900);
+}
+
+// ─── SUB-MENU: OTHER ─────────────────────────────
+async function showOtherMenu() {
+  await botSay(`<div class="submenu-card">
+    <div class="sm-head p">❓ สอบถามอื่นๆ — เลือกหัวข้อปัญหา</div>
+    <div class="sm-item" onclick="selectSub('other','signal')"><div class="sm-dot dp"></div>เครื่องถูกระงับสัญญาณ</div>
+    <div class="sm-item" onclick="selectSub('other','promo')"><div class="sm-dot dp"></div>โปรแกรม / โปรโมชั่น</div>
+    <div class="sm-item" onclick="selectSub('other','bonus')"><div class="sm-dot dp"></div>โบนัส / ไม่ทำรับการ</div>
+    <div class="sm-item" onclick="selectSub('other','app')"><div class="sm-dot dp"></div>เข้าใช้งาน Mobile App</div>
+  </div>`, 900);
+}
+
+// ════════════════════════════════════════════════════
+// SUB-MENU SELECTION → AUTO MESSAGE
+// ════════════════════════════════════════════════════
+async function selectSub(menu, item) {
+  disableAllButtons();
+  markDone('Sub-menu');
+  updateFlow('Auto Message');
+
+  const labels = {
+    loan: { general:'บุคคลทั่วไป', student:'นักศึกษา', calc:'คำนวณยอดผ่อน', staff:'ติดต่อเจ้าหน้าที่' },
+    payment: { how:'วิธีการชำระเงิน', general:'บุคคลทั่วไป', student:'นักศึกษา', overdue:'สอบถามการค้างชำระ' },
+    other: { signal:'เครื่องถูกระงับสัญญาณ', promo:'โปรแกรม/โปรโมชั่น', bonus:'โบนัส/ไม่ทำรับการ', app:'เข้าใช้งาน Mobile App' }
+  };
+  await userSay(labels[menu]?.[item] || item, 200);
+  await showAutoMessage(menu, item);
+}
+
+// ─── AUTO MESSAGES ────────────────────────────────
+async function showAutoMessage(menu, item) {
+  let headClass = 'orange', icon = '🤖', title = '', body = '';
+
+  if (menu === 'loan' && item === 'general') {
+    headClass = 'green'; icon = '📋'; title = 'ขั้นตอนสมัครสินเชื่อ — บุคคลทั่วไป';
+    body = `1️⃣ เตรียมบัตรประชาชน + สลิปเงินเดือน<br>
+2️⃣ เลือกสินค้าจาก Ustore by Com7, Banana หรือ Studio7<br>
+3️⃣ แสดงเอกสารกับเจ้าหน้าที่ที่สาขา<br>
+4️⃣ รอระบบอนุมัติ (ไม่เกิน 5 นาที)<br>
+5️⃣ เซ็นสัญญา และรับสินค้าได้เลย 🎉`;
+  } else if (menu === 'loan' && item === 'student') {
+    headClass = 'green'; icon = '🎓'; title = 'ขั้นตอนสมัครสินเชื่อ — นักศึกษา';
+    body = `1️⃣ สมัครออนไลน์ที่ <a style="color:#1a73e8" href="#">bit.ly/4aZ8FCL</a><br>
+2️⃣ เตรียม บัตรนักศึกษา + บัตรประชาชน<br>
+3️⃣ กรอกข้อมูลในระบบ<br>
+4️⃣ รอการอนุมัติภายใน 1 วันทำการ<br>
+5️⃣ รับ QR Code เพื่อซื้อสินค้าได้เลย 🎉`;
+  } else if (menu === 'loan' && item === 'calc') {
+    headClass = 'green'; icon = '🧮'; title = 'คำนวณยอดผ่อนชำระ';
+    body = `ราคาสินค้า 10,000 บาท<br>
+🔸 ผ่อน 10 เดือน: ~1,100 บ./เดือน<br>
+🔸 ผ่อน 20 เดือน: ~600 บ./เดือน<br>
+🔸 ผ่อน 30 เดือน: ~430 บ./เดือน<br><br>
+<span style="font-size:11.5px;color:#888;">*ยอดผ่อนขึ้นอยู่กับราคาสินค้าและจำนวนงวด</span>`;
+  } else if (menu === 'payment' && item === 'how') {
+    headClass = 'blue'; icon = '💰'; title = 'วิธีชำระเงิน UFUND';
+    body = `🏧 <b>ATM / เคาน์เตอร์ธนาคาร</b><br>
+&nbsp;&nbsp;→ ใส่เลขสัญญา 10 หลัก<br><br>
+📱 <b>Mobile Banking</b><br>
+&nbsp;&nbsp;→ โอนผ่านแอปธนาคาร<br><br>
+🏪 <b>เคาน์เตอร์เซอร์วิส / 7-Eleven</b><br>
+&nbsp;&nbsp;→ แสดง Barcode จากระบบ<br><br>
+⏰ กำหนดชำระทุกวันที่ 1-5 ของเดือน`;
+  } else if (menu === 'payment' && item === 'overdue') {
+    headClass = 'blue'; icon = '⚠️'; title = 'สอบถามการค้างชำระ';
+    body = `หากมีค่างวดค้างชำระ ระบบจะ:<br>
+🔸 ส่ง SMS แจ้งเตือนล่วงหน้า 3 วัน<br>
+🔸 ล็อคเครื่องหลังค้างชำระ 30 วัน<br>
+🔸 คิดค่าปรับ 1.5% ต่อเดือน<br><br>
+กรุณาชำระยอดค้างทั้งหมดเพื่อปลดล็อค`;
+  } else if (menu === 'other' && item === 'signal') {
+    headClass = 'purple'; icon = '🔒'; title = 'เครื่องถูกระงับสัญญาณ';
+    body = `หากเครื่องไม่สามารถใช้งานได้ เนื่องจากค้างชำระ ✖️📱<br><br>
+• ลูกค้าต้องชำระยอดค้าง <b>ทั้งหมด</b> รวมค่าปรับ<br>
+• ระบบจะปลดล็อคอัตโนมัติ หลังชำระครบ <b>30 นาที</b><br>
+• กรุณาเชื่อมต่ออินเทอร์เน็ตเพื่อรับการปลดล็อค<br><br>
+<span style="font-size:11.5px;color:#e65100;">⚠️ ระบบจะปิดล็อคอีกครั้งหากยังมียอดค้าง</span>`;
+  } else if (menu === 'other' && item === 'promo') {
+    headClass = 'purple'; icon = '🎁'; title = 'โปรแกรม / โปรโมชั่น';
+    body = `โปรโมชั่นปัจจุบัน:<br>
+🔸 ดาวน์ 0% สินค้า Com7 เลือกรุ่น<br>
+🔸 ผ่อน 0% นาน 10 เดือน รุ่น Featured<br>
+🔸 Free Gift เมื่อสมัครใหม่วันนี้<br><br>
+ดูรายละเอียดเพิ่มเติม: <a style="color:#1a73e8" href="#">ufundth.com/promotion</a>`;
+  } else if (menu === 'other' && item === 'app') {
+    headClass = 'purple'; icon = '📲'; title = 'เข้าใช้งาน Mobile App';
+    body = `ดาวน์โหลดแอป UFUND:<br>
+📱 <b>iOS:</b> App Store → ค้นหา "UFUND"<br>
+🤖 <b>Android:</b> Google Play → ค้นหา "UFUND"<br><br>
+หากล็อกอินไม่ได้:<br>
+→ ลืมรหัส: กด "ลืมรหัสผ่าน"<br>
+→ ปัญหาอื่น: แจ้งแอดมินได้เลยค่ะ`;
+  } else {
+    headClass = 'orange'; icon = '🤖'; title = 'ข้อมูลที่ต้องการ';
+    body = `ระบบได้รับคำถามของท่านแล้ว<br>Bot กำลังตรวจสอบข้อมูลให้ค่ะ...`;
+  }
+
+  await botSay(`<div class="auto-card">
+    <div class="ac-head ${headClass}">${icon} ${title}</div>
+    <div class="ac-body">${body}</div>
+    <div class="ac-divider"></div>
+    <div class="ac-q">ปัญหาได้รับการแก้ไขหรือยัง?</div>
+    <div class="ac-btns">
+      <button class="ac-btn yes" onclick="handleResolved(true)">✅ ได้รับการแก้ไขแล้ว</button>
+      <button class="ac-btn no"  onclick="handleResolved(false)">ยังไม่ได้รับการแก้ไข</button>
+    </div>
+  </div>`, 1200);
+
+  markDone('Auto Message');
+  updateFlow('แก้ได้?');
+}
+
+// ════════════════════════════════════════════════════
+// BRANCH: RESOLVED?
+// ════════════════════════════════════════════════════
+async function handleResolved(resolved) {
+  disableAllButtons();
+  markDone('แก้ได้?');
+
+  if (resolved) {
+    await userSay('✅ ได้รับการแก้ไขแล้ว', 300);
+    await startRatingPath();
+  } else {
+    await userSay('ยังไม่ได้รับการแก้ไข', 300);
+    await startEscalatePath();
+  }
+}
+
+// ════════════════════════════════════════════════════
+// PATH A: RESOLVED → RATING → END
+// ════════════════════════════════════════════════════
+async function startRatingPath() {
+  updateFlow('Path A: Rating');
+  await showRatingCard(false, finishPathA);
+}
+
+async function showRatingCard(isStaff, callback) {
+  const intro = isStaff
+    ? 'ขอบคุณที่ใช้บริการ UFUND นะครับ 🙏<br>รบกวนลูกค้าให้คะแนนความพึงพอใจด้วยนะครับ'
+    : 'กรุณาให้คะแนนความพึงพอใจ เพื่อที่เราจะนำไปพัฒนาและปรับปรุงบริการให้ดียิ่งขึ้นค่ะ';
+
+  await botSay(`<div class="rating-card">
+    <div class="rc-head">⭐ ประเมินความพึงพอใจ</div>
+    <div class="rc-sub">${intro}</div>
+    <div class="rc-call">หารการสำเร็จเรียบร้อย!</div>
+    <div class="rc-stars">
+      <button class="rc-star" onclick="selectRating(5, this)"><span class="star-num">5 ดาว</span><span>⭐⭐⭐⭐⭐</span></button>
+      <button class="rc-star" onclick="selectRating(4, this)"><span class="star-num">4 ดาว</span><span>⭐⭐⭐⭐☆</span></button>
+      <button class="rc-star" onclick="selectRating(3, this)"><span class="star-num">3 ดาว</span><span>⭐⭐⭐☆☆</span></button>
+      <button class="rc-star" onclick="selectRating(2, this)"><span class="star-num">2 ดาว</span><span>⭐⭐☆☆☆</span></button>
+      <button class="rc-star" onclick="selectRating(1, this)"><span class="star-num">1 ดาว</span><span>⭐☆☆☆☆</span></button>
+    </div>
+  </div>`, isStaff ? 1000 : 900, isStaff);
+
+  window._ratingCallback = callback;
+}
+
+async function selectRating(n, btn) {
+  disableAllButtons();
+  btn.classList.add('picked');
+  const starText = ['', '1 ดาว ⭐', '2 ดาว ⭐⭐', '3 ดาว ⭐⭐⭐', '4 ดาว ⭐⭐⭐⭐', '5 ดาว ⭐⭐⭐⭐⭐'];
+  await userSay(starText[n], 300);
+  if (window._ratingCallback) window._ratingCallback(n);
+}
+
+async function finishPathA(stars) {
+  updateFlow('จบ (A)');
+  await showThankYou(stars);
+  await addStatusPillAsync('sp-green', 'เคสปิดแล้ว (Resolved) ✅');
+  markDone('Path A: Rating');
+  markDone('จบ (A)');
+  updateFlow('จบ (A)');
+}
+
+async function showThankYou(stars) {
+  const msg = stars >= 4
+    ? `🙏 ขอบคุณมากค่ะ! ระบบได้รับคะแนน ${stars} ดาว ของท่านเรียบร้อยแล้ว UFUND จะนำข้อมูลไปพัฒนาบริการให้ดียิ่งขึ้นค่ะ`
+    : `🙏 ขอบคุณสำหรับ Feedback ค่ะ ทางเราจะนำข้อมูลไปปรับปรุงการให้บริการอย่างเร่งด่วนค่ะ`;
+  await botSay(`<div class="ty-card"><div class="ty-title">🙏 ขอบคุณค่ะ!</div><div class="ty-body">${msg}</div></div>`, 800);
+}
+
+async function addStatusPillAsync(cls, text) {
+  await sleep(400);
+  addStatusPill(cls, text);
+}
+
+// ════════════════════════════════════════════════════
+// PATH B: NOT RESOLVED → ESCALATE
+// ════════════════════════════════════════════════════
+async function startEscalatePath() {
+  updateFlow('Path B: ส่งต่อ');
+  markDone('Path B: ส่งต่อ');
+
+  // Bot apologizes
+  await botSay(`<div class="bubble bot">แอดมินต้องขออภัยในความไม่สะดวกด้วยนะคะ 😊🙏<br>เนื่องจากระบบอัตโนมัติไม่สามารถแก้ปัญหาให้ท่านได้</div>`, 900);
+
+  // Check info card
+  await botSay(`<div class="auto-card">
+    <div class="ac-head orange">🔍 ตรวจสอบข้อมูล / ไฟล์</div>
+    <div class="ac-body">Bot ขอข้อมูลเพิ่มเติมจากลูกค้า<br>เพื่อส่งต่อให้เจ้าหน้าที่ดำเนินการค่ะ</div>
+  </div>`, 700);
+
+  await sleep(400);
+
+  // Form card
+  await botSay(`<div class="form-card">
+    <div class="fm-head">📋 แบบฟอร์มติดต่อเจ้าหน้าที่</div>
+    <div class="fm-body">รบกวนลูกค้ากรอกข้อมูลเบื้องต้น เพื่อให้เจ้าหน้าที่ของเราติดต่อกลับและช่วยเหลืออย่างรวดเร็วค่ะ</div>
+    <button class="fm-btn" onclick="submitContactForm()">📝 กรอกข้อมูลติดต่อ</button>
+  </div>`, 800);
+}
+
+async function submitContactForm() {
+  disableAllButtons();
+  await userSay('กรอกข้อมูลติดต่อ 📝', 300);
+
+  // Confirm card
+  await botSay(`<div class="conf-card">
+    <div class="cf-head">✅ รับข้อมูลเรียบร้อย</div>
+    <div class="cf-body">
+      ทางเจ้าหน้าที่ได้รับข้อมูลของท่านแล้ว<br>
+      <span class="cf-field">ชื่อ:</span> นางสมควร<br>
+      <span class="cf-field">เบอร์โทร:</span> 091-234-5678<br>
+      <span class="cf-field">อีเมล:</span> user@email.com<br>
+      <div class="cf-note">เจ้าหน้าที่จะติดต่อกลับโดยเร็วที่สุด 🙏</div>
+    </div>
+  </div>`, 900);
+
+  // Status: In Progress
+  await sleep(500);
+  addStatusPill('sp-orange', 'สถานะ: In Progress — รอเจ้าหน้าที่รับเคส');
+
+  updateFlow('Staff Chat');
+  await sleep(700);
+  await startStaffConversation();
+}
+
+// ════════════════════════════════════════════════════
+// STAFF CONVERSATION
+// ════════════════════════════════════════════════════
+async function startStaffConversation() {
+  markDone('Staff Chat');
+
+  // Staff opens
+  addStaffName();
+  await botSay(`<div class="bubble staff">สวัสดีครับ ลูกค้าต้องการสอบถามกรณีเครื่องโดนระงับสัญญาณทำไม่สามารถใช้งานได้ หรือ สแกนชำระแล้วระบบยังไม่ปลดล็อคให้ หากต้องการสอบถามข้อมูลอื่นๆ แจ้งแอดมินได้เลยนะครับ</div>`, 1200, true, false);
+
+  // Customer replies
+  await userSay('ผมชำระยอดเข้าไปแล้ว และรอเกิน 30 นาทีแล้วแต่ระบบยังไม่ปลดล็อคให้เลย', 700);
+
+  // Staff investigates
+  addStaffName();
+  await botSay(`<div class="bubble staff">แอดมินตรวจสอบเพิ่มเติมเรียบร้อยครับ เนื่องจากกรณีลูกค้าค้างชำระนอกจากค่างวด แล้วยังมีค่าปรับและค่าวงถามที่ต้องชำระเพิ่มครับ<br><br>หากลูกค้าชำระเพิ่มเติมแล้วระบบยังไม่ปลดล็อคให้ สามารถแจ้งแอดมินได้อีกครั้งนะครับ</div>`, 1400, true, false);
+
+  // Customer: OK
+  await userSay('โอเครับ รับทราบและ', 600);
+
+  // Staff checks if more questions
+  addStaffName();
+  await botSay(`<div class="bubble staff">คุณลูกค้ามีข้อมูลด้านใดสอบถามเพิ่มเติมหรือไม่ครับ?</div>`, 1000, true, false);
+
+  // Show choice to user
+  showPathChoice('ลูกค้าตอบว่า...', [
+    { label: '💬 มีคำถามเพิ่มเติม', cls: 'b', action: moreQuestions },
+    { label: '✅ ไม่มี — จบการสนทนา', cls: 'a', action: noMoreQuestions }
+  ]);
+}
+
+async function moreQuestions() {
+  await userSay('มีครับ ขอสอบถามเรื่องค่าปรับเพิ่มเติม', 300);
+  addStaffName();
+  await botSay(`<div class="bubble staff">ค่าปรับคำนวณจากยอดค้างชำระ × 1.5% ต่อเดือน ครับ<br><br>เช่น ค้าง 1,000 บาท × 1.5% = 15 บาท/เดือน<br><br>ลูกค้ามีข้อมูลด้านใดสอบถามเพิ่มเติมอีกไหมครับ?</div>`, 1200, true, false);
+
+  showPathChoice('ลูกค้าตอบว่า...', [
+    { label: '✅ ไม่มีแล้ว — จบการสนทนา', cls: 'a', action: noMoreQuestions }
+  ]);
+}
+
+async function noMoreQuestions() {
+  await userSay('ไม่มีครับ', 300);
+
+  addStaffName();
+  await botSay(`<div class="bubble staff">หากไม่มีข้อมูลด้านใดสอบถามเพิ่มเติมแล้ว แอดมินขออนุญาตรบกวนลูกค้าให้คะแนนแบบนี้ เพื่อที่จะนำไปใช้พัฒนาและปรับปรุงระบบบริการให้ดียิ่งขึ้นครับ<br><br>UFund สวัสดีครับ 🙏</div>`, 1100, true, false);
+
+  await sleep(400);
+  addStatusPill('sp-blue', 'สถานะ: Pending — เจ้าหน้าที่กำลังดำเนินการ');
+  await sleep(500);
+  addStatusPill('sp-green', 'สถานะ: Resolved — ดำเนินการเสร็จสิ้น ✅');
+
+  updateFlow('Rating');
+  await sleep(600);
+  await showRatingCard(true, finishPathB);
+}
+
+async function finishPathB(stars) {
+  updateFlow('จบ (B)');
+  await showThankYou(stars);
+  await sleep(400);
+  addStatusPill('sp-green', 'เคสปิดแล้ว (Case Closed) ✅');
+  markDone('Rating');
+  markDone('จบ (B)');
+  updateFlow('จบ (B)');
+}
+
+// ─── INIT ─────────────────────────────────────────
+updateFlow('Greeting');
+startGreeting();
+</script>
+</body>
+</html>
